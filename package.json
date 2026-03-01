@@ -1,0 +1,38 @@
+{
+  "name": "@hipagesgroup/logcat-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for streaming and querying device logs from Android (adb logcat) and iOS (simulator + physical device)",
+  "type": "module",
+  "bin": {
+    "logcat-mcp": "./build/index.js"
+  },
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "tsc && chmod 755 build/index.js",
+    "dev": "tsc --watch",
+    "start": "node build/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["mcp", "logcat", "android", "ios", "adb", "debugging"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/narodejesus/logcat-mcp.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0"
+  }
+}
